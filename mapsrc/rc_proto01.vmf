@@ -2,7 +2,7 @@ versioninfo
 {
 	"editorversion" "400"
 	"editorbuild" "8873"
-	"mapversion" "32"
+	"mapversion" "33"
 	"formatversion" "100"
 	"prefab" "0"
 }
@@ -89,7 +89,7 @@ bgimages_plus
 world
 {
 	"id" "1"
-	"mapversion" "32"
+	"mapversion" "33"
 	"classname" "worldspawn"
 	"detailmaterial" "detail/detailsprites"
 	"detailvbsp" "detail.vbsp"
@@ -2500,7 +2500,6 @@ entity
 	"targetname" "resource_counter"
 	connections
 	{
-		"OnHitMax" "debug_console,Command,echo Counter hit max,0,-1"
 		"OnHitMax" "button01,Unlock,,0,-1"
 	}
 	"origin" "-128 192 0"
@@ -2510,20 +2509,6 @@ entity
 		"visgroupshown" "1"
 		"visgroupautoshown" "1"
 		"logicalpos" "[0 1000]"
-	}
-}
-entity
-{
-	"id" "131"
-	"classname" "point_servercommand"
-	"targetname" "debug_console"
-	"origin" "-448 128 0"
-	editor
-	{
-		"color" "220 30 220"
-		"visgroupshown" "1"
-		"visgroupautoshown" "1"
-		"logicalpos" "[0 1500]"
 	}
 }
 entity
@@ -2550,7 +2535,6 @@ entity
 	"wait" "3"
 	connections
 	{
-		"OnPressed" "debug_console,Command,echo button01 pressed,0,-1"
 		"OnPressed" "extraction_zone01,Enable,,0,-1"
 	}
 	solid
@@ -2689,7 +2673,6 @@ entity
 	"targetname" "extraction_zone01"
 	connections
 	{
-		"OnTrigger" "debug_console,Command,echo player has entered the zone,0,-1"
 		"OnTrigger" "game_extract,EndGame,,0,-1"
 	}
 	solid
