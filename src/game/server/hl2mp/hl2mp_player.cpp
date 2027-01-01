@@ -242,7 +242,8 @@ void CHL2MP_Player::GiveAllItems( void )
 void CHL2MP_Player::GiveDefaultItems( void )
 {
 	EquipSuit();
-
+	// Spawn with the suit only: no weapons or ammo (Milestone 2, step 3) - ajl
+	/*
 	CBasePlayer::GiveAmmo( 255,	"Pistol");
 	CBasePlayer::GiveAmmo( 45,	"SMG1");
 	CBasePlayer::GiveAmmo( 1,	"grenade" );
@@ -262,7 +263,7 @@ void CHL2MP_Player::GiveDefaultItems( void )
 	GiveNamedItem( "weapon_smg1" );
 	GiveNamedItem( "weapon_frag" );
 	GiveNamedItem( "weapon_physcannon" );
-
+	
 	const char *szDefaultWeaponName = engine->GetClientConVarValue( engine->IndexOfEdict( edict() ), "cl_defaultweapon" );
 
 	CBaseCombatWeapon *pDefaultWeapon = Weapon_OwnsThisType( szDefaultWeaponName );
@@ -275,6 +276,7 @@ void CHL2MP_Player::GiveDefaultItems( void )
 	{
 		Weapon_Switch( Weapon_OwnsThisType( "weapon_physcannon" ) );
 	}
+	*/
 }
 
 void CHL2MP_Player::PickDefaultSpawnTeam( void )
