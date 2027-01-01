@@ -2,7 +2,7 @@ versioninfo
 {
 	"editorversion" "400"
 	"editorbuild" "8873"
-	"mapversion" "6"
+	"mapversion" "8"
 	"formatversion" "100"
 	"prefab" "0"
 }
@@ -89,7 +89,7 @@ bgimages_plus
 world
 {
 	"id" "1"
-	"mapversion" "6"
+	"mapversion" "8"
 	"classname" "worldspawn"
 	"detailmaterial" "detail/detailsprites"
 	"detailvbsp" "detail.vbsp"
@@ -3177,6 +3177,158 @@ entity
 		"visgroupshown" "1"
 		"visgroupautoshown" "1"
 		"logicalpos" "[0 4500]"
+	}
+}
+entity
+{
+	"id" "383"
+	"classname" "point_servercommand"
+	"targetname" "cmd_changelevel"
+	"origin" "-736 -304 96"
+	editor
+	{
+		"color" "220 30 220"
+		"visgroupshown" "1"
+		"visgroupautoshown" "1"
+		"logicalpos" "[0 500]"
+	}
+}
+entity
+{
+	"id" "387"
+	"classname" "trigger_once"
+	"origin" "-736 -536 64"
+	"spawnflags" "1"
+	"StartDisabled" "0"
+	"targetname" "trigger_danger"
+	connections
+	{
+		"OnTrigger" "cmd_changelevel,Command,changelevel rc_danger01,0,-1"
+	}
+	solid
+	{
+		"id" "382"
+		side
+		{
+			"id" "330"
+			"plane" "(-784 -512 112) (-688 -512 112) (-688 -560 112)"
+			vertices_plus
+			{
+				"v" "-784 -512 112"
+				"v" "-688 -512 112"
+				"v" "-688 -560 112"
+				"v" "-784 -560 112"
+			}
+			"material" "TOOLS/TOOLSTRIGGER"
+			"uaxis" "[1 0 0 0] 0.25"
+			"vaxis" "[0 -1 0 0] 0.25"
+			"rotation" "0"
+			"lightmapscale" "16"
+			"smoothing_groups" "0"
+		}
+		side
+		{
+			"id" "329"
+			"plane" "(-784 -560 16) (-688 -560 16) (-688 -512 16)"
+			vertices_plus
+			{
+				"v" "-784 -560 16"
+				"v" "-688 -560 16"
+				"v" "-688 -512 16"
+				"v" "-784 -512 16"
+			}
+			"material" "TOOLS/TOOLSTRIGGER"
+			"uaxis" "[1 0 0 0] 0.25"
+			"vaxis" "[0 -1 0 0] 0.25"
+			"rotation" "0"
+			"lightmapscale" "16"
+			"smoothing_groups" "0"
+		}
+		side
+		{
+			"id" "328"
+			"plane" "(-784 -512 112) (-784 -560 112) (-784 -560 16)"
+			vertices_plus
+			{
+				"v" "-784 -512 112"
+				"v" "-784 -560 112"
+				"v" "-784 -560 16"
+				"v" "-784 -512 16"
+			}
+			"material" "TOOLS/TOOLSTRIGGER"
+			"uaxis" "[0 1 0 0] 0.25"
+			"vaxis" "[0 0 -1 0] 0.25"
+			"rotation" "0"
+			"lightmapscale" "16"
+			"smoothing_groups" "0"
+		}
+		side
+		{
+			"id" "327"
+			"plane" "(-688 -512 16) (-688 -560 16) (-688 -560 112)"
+			vertices_plus
+			{
+				"v" "-688 -512 16"
+				"v" "-688 -560 16"
+				"v" "-688 -560 112"
+				"v" "-688 -512 112"
+			}
+			"material" "TOOLS/TOOLSTRIGGER"
+			"uaxis" "[0 1 0 0] 0.25"
+			"vaxis" "[0 0 -1 0] 0.25"
+			"rotation" "0"
+			"lightmapscale" "16"
+			"smoothing_groups" "0"
+		}
+		side
+		{
+			"id" "326"
+			"plane" "(-688 -512 112) (-784 -512 112) (-784 -512 16)"
+			vertices_plus
+			{
+				"v" "-688 -512 112"
+				"v" "-784 -512 112"
+				"v" "-784 -512 16"
+				"v" "-688 -512 16"
+			}
+			"material" "TOOLS/TOOLSTRIGGER"
+			"uaxis" "[1 0 0 0] 0.25"
+			"vaxis" "[0 0 -1 0] 0.25"
+			"rotation" "0"
+			"lightmapscale" "16"
+			"smoothing_groups" "0"
+		}
+		side
+		{
+			"id" "325"
+			"plane" "(-688 -560 16) (-784 -560 16) (-784 -560 112)"
+			vertices_plus
+			{
+				"v" "-688 -560 16"
+				"v" "-784 -560 16"
+				"v" "-784 -560 112"
+				"v" "-688 -560 112"
+			}
+			"material" "TOOLS/TOOLSTRIGGER"
+			"uaxis" "[1 0 0 0] 0.25"
+			"vaxis" "[0 0 -1 0] 0.25"
+			"rotation" "0"
+			"lightmapscale" "16"
+			"smoothing_groups" "0"
+		}
+		editor
+		{
+			"color" "220 30 220"
+			"visgroupshown" "1"
+			"visgroupautoshown" "1"
+		}
+	}
+	editor
+	{
+		"color" "220 30 220"
+		"visgroupshown" "1"
+		"visgroupautoshown" "1"
+		"logicalpos" "[0 1000]"
 	}
 }
 cameras
