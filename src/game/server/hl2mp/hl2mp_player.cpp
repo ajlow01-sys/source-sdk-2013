@@ -211,6 +211,31 @@ static void RC_SaveKit(CHL2MP_Player* pPlayer)
 		kit.nWeapons, kit.weapons[0].szClassname, kit.weapons[0].iClip1);
 }
 
+// Give the recorded kit to the player, then empty the record - ajl
+static void RC_RestoreKit(CHL2MP_Player* pPlayer)
+{
+	if (s_RCKit.nWeapons == 0)
+		return;		// nothing recorded
+
+	for (int i = 0; i < s_RCKit.nWeapons; i++)
+	{
+		const RCCarriedWeapon_t& saved = s_RCKit.weapons[i];
+		CBaseCombatWeapon* pWeapon = dynamic_cast<CBaseCombatWeapon*>(pPlayer->GiveNamedItem(saved.szClassname));
+		if (!pWeapon)
+			continue;	// could not be given
+
+		pWeapon->SetClip1(saved.iClip1);
+		pWeapon->SetClip2(saved.iClip2);
+	}
+
+	// Reserve ammo goes last, because receiving a weapon can add some
+	for (int i = 0; i < MAX_AMMO_SLOTS; i++)
+		pPlayer->SetAmmoCount(s_RCKit.iAmmo[i], i);
+
+	Msg("RC: restored %d weapon(s)\n", s_RCKit.nWeapons);
+	s_RCKit.nWeapons = 0;	// used up
+}
+
 /* RC */
 
 void CHL2MP_Player::UpdateOnRemove( void )
@@ -403,7 +428,9 @@ void CHL2MP_Player::Spawn(void)
 
 		RemoveEffects( EF_NODRAW );
 		
+		RemoveAllAmmo(); /* RC */
 		GiveDefaultItems();
+		RC_RestoreKit(this); /*  RC */
 	}
 
 	SetNumAnimOverlays( 3 );
