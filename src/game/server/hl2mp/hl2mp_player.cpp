@@ -164,8 +164,61 @@ CHL2MP_Player::~CHL2MP_Player( void )
 
 }
 
+/* RC */
+// What the player is carrying, kept across a map change (Milestone 2, step 4) - ajl
+
+
+struct RCCarriedWeapon_t
+{
+	char szClassname[64];
+	int iClip1;
+	int iClip2;
+};
+
+struct RCCarriedKit_t
+{
+	int nWeapons; // 0 means there is no record
+	RCCarriedWeapon_t weapons[MAX_WEAPONS]; // MAX_WEAPONS defined as 48 - ajl
+	int iAmmo[MAX_AMMO_SLOTS]; // MAX_AMMO_SLOTS defined as 32 - ajl
+};
+
+static RCCarriedKit_t s_RCKit;
+
+// Copy the player's weapon and ammo into the record - ajl
+static void RC_SaveKit(CHL2MP_Player* pPlayer)
+{
+	RCCarriedKit_t kit = {}; // a fresh, empty, temporary record - ajl
+
+	for (int i = 0; i < MAX_WEAPONS; i++)
+	{
+		CBaseCombatWeapon* pWeapon = pPlayer->GetWeapon(i);
+		if (!pWeapon)
+			continue; // empty slot try the next one -ajl
+		RCCarriedWeapon_t& saved = kit.weapons[kit.nWeapons++];
+		Q_strncpy(saved.szClassname, pWeapon->GetClassname(), sizeof(saved.szClassname));
+		saved.iClip1 = pWeapon->Clip1();
+		saved.iClip2 = pWeapon->Clip2();
+	}
+
+	if (kit.nWeapons == 0)
+		return; // leave the existing record alone - ajl
+
+	for (int i = 0; i < MAX_AMMO_SLOTS; i++)
+		kit.iAmmo[i] = pPlayer->GetAmmoCount(i);
+
+	s_RCKit = kit;
+	Msg("RC: saved %d weapon(s), first is %s with %d loaded\n",
+		kit.nWeapons, kit.weapons[0].szClassname, kit.weapons[0].iClip1);
+}
+
+/* RC */
+
 void CHL2MP_Player::UpdateOnRemove( void )
 {
+	/* RC */
+	// call RC_SaveKit
+	/* RC */
+	RC_SaveKit(this);
 	if ( m_hRagdoll )
 	{
 		UTIL_RemoveImmediate( m_hRagdoll );
@@ -242,6 +295,7 @@ void CHL2MP_Player::GiveAllItems( void )
 void CHL2MP_Player::GiveDefaultItems( void )
 {
 	EquipSuit();
+	/* RC:
 	// Spawn with the suit only: no weapons or ammo (Milestone 2, step 3) - ajl
 	/*
 	CBasePlayer::GiveAmmo( 255,	"Pistol");
@@ -276,7 +330,8 @@ void CHL2MP_Player::GiveDefaultItems( void )
 	{
 		Weapon_Switch( Weapon_OwnsThisType( "weapon_physcannon" ) );
 	}
-	*/
+	RC: */
+	
 }
 
 void CHL2MP_Player::PickDefaultSpawnTeam( void )
